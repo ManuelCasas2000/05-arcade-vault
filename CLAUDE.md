@@ -24,10 +24,13 @@ npm build
 
 # Start production server
 npm start
-
 # Run ESLint
 npm lint
 ```
+
+## Skills
+Usa siempre /frontend-design Cuando quieras hacer diseños HTML o para hacer interfaces de usuario
+
 
 ## Code Architecture & Structure
 
