@@ -377,3 +377,4 @@ a {
 .av-main {
   flex: 1;
 }
+@keyframes spinpix { to { transform: rotate(360deg); } }
