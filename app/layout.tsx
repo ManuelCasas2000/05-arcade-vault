@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Press_Start_2P, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { Nav } from "./components/Nav";
 
 const pressStart2P = Press_Start_2P({
   variable: "--font-pixel",
@@ -15,7 +16,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: "Arcade Vault",
-  description: "A Next.js web platform for online gaming and competitive point scoring",
+  description: "Online gaming and competitive point scoring platform",
 };
 
 export default function RootLayout({
@@ -28,7 +29,10 @@ export default function RootLayout({
       lang="en"
       className={`${pressStart2P.variable} ${jetbrainsMono.variable} h-full`}
     >
-      <body>{children}</body>
+      <body className="min-h-full flex flex-col">
+        <Nav />
+        {children}
+      </body>
     </html>
   );
 }
