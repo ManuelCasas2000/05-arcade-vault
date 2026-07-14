@@ -1,6 +1,6 @@
 # SPEC 01 — UI screens MVP de Arcade Vault
 
-> **Status:** Approved
+> **Status:** Implementado
 > **Depends on:** —
 > **Date:** 2026-07-13
 > **Objective:** Implementar todas las pantallas visuales del MVP de Arcade Vault como componentes Next.js con navegación entre ellas, usando datos ficticios y Tailwind CSS para los estilos.
