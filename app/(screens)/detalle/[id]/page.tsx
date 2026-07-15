@@ -13,15 +13,14 @@ export default async function DetallePage({ params }: PageProps) {
 
   if (!game) {
     return (
-      <div className="flex-1 bg-gradient-to-b from-gray-900 to-black text-white flex items-center justify-center px-6 py-12">
-        <div className="text-center">
-          <h1 className="text-3xl font-bold text-yellow-400 mb-4">Juego no encontrado</h1>
-          <p className="text-gray-300 mb-6">El juego que buscas no existe.</p>
-          <Link
-            href="/sala"
-            className="inline-block px-6 py-3 bg-yellow-400 text-black font-bold rounded-lg hover:bg-yellow-300 transition"
-          >
-            Volver a la Sala
+      <div className="av-main" style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: "100vh" }}>
+        <div style={{ textAlign: "center", padding: "40px 20px" }}>
+          <div className="pixel" style={{ fontSize: "24px", color: "var(--magenta)", marginBottom: "12px" }}>
+            JUEGO NO ENCONTRADO
+          </div>
+          <p style={{ color: "var(--ink-dim)", marginBottom: "20px" }}>El juego que buscas no existe.</p>
+          <Link href="/sala" className="btn lg">
+            ← VOLVER
           </Link>
         </div>
       </div>
@@ -29,74 +28,80 @@ export default async function DetallePage({ params }: PageProps) {
   }
 
   return (
-    <div className="flex-1 bg-gradient-to-b from-gray-900 to-black text-white px-6 py-12">
-      <div className="max-w-4xl mx-auto">
-        {/* Back Link */}
-        <Link
-          href="/sala"
-          className="text-gray-300 hover:text-yellow-400 transition mb-8 inline-block"
-        >
+    <div className="av-main">
+      <section style={{ maxWidth: "1320px", margin: "0 auto", padding: "32px 32px" }}>
+        <Link href="/sala" style={{ color: "var(--cyan)", textDecoration: "underline", marginBottom: "32px", display: "inline-block" }}>
           ← Volver a la Sala
         </Link>
 
-        {/* Game Header */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-          {/* Image */}
-          <div className="bg-gradient-to-br from-yellow-400 to-orange-600 rounded-lg h-96 flex items-center justify-center text-9xl">
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "48px", marginBottom: "48px" }}>
+          {/* Cover */}
+          <div
+            style={{
+              backgroundColor: "var(--line)",
+              border: "2px solid var(--cyan)",
+              padding: "32px",
+              textAlign: "center",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              minHeight: "400px",
+              fontSize: "120px",
+            }}
+          >
             🎮
           </div>
 
           {/* Details */}
-          <div className="flex flex-col justify-between">
-            {/* Title */}
+          <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
             <div>
-              <h1 className="text-4xl font-bold text-yellow-400 mb-2">{game.name}</h1>
+              <h1 className="pixel" style={{ fontSize: "28px", color: "var(--yellow)", marginBottom: "12px" }}>
+                {game.name}
+              </h1>
 
-              {/* Rating */}
-              <div className="flex items-center gap-2 mb-4">
-                <span className="text-yellow-400 text-lg">⭐ {game.rating}</span>
-                <span className="bg-gray-700 px-3 py-1 rounded text-sm text-gray-200">
+              <div style={{ display: "flex", gap: "12px", marginBottom: "16px" }}>
+                <div style={{ color: "var(--yellow)", fontSize: "14px" }}>⭐ {game.rating}</div>
+                <div style={{ backgroundColor: "var(--line)", padding: "4px 12px", fontSize: "12px", color: "var(--ink-dim)" }}>
                   {game.category}
-                </span>
+                </div>
               </div>
 
-              {/* Description */}
-              <p className="text-gray-300 text-lg leading-relaxed mb-6">
+              <p style={{ color: "var(--ink)", lineHeight: "1.6", marginBottom: "24px" }}>
                 {game.description}
               </p>
 
-              {/* Game Info */}
-              <div className="space-y-3 mb-8">
-                <div>
-                  <p className="text-gray-400 text-sm">ID del Juego</p>
-                  <p className="text-white font-mono">{game.id}</p>
+              <div style={{ marginBottom: "32px" }}>
+                <div style={{ marginBottom: "12px" }}>
+                  <p className="pixel" style={{ fontSize: "10px", color: "var(--ink-dim)" }}>
+                    ID DEL JUEGO
+                  </p>
+                  <p style={{ fontFamily: "var(--mono)", color: "var(--cyan)" }}>{game.id}</p>
                 </div>
                 <div>
-                  <p className="text-gray-400 text-sm">Categoría</p>
-                  <p className="text-white">{game.category}</p>
+                  <p className="pixel" style={{ fontSize: "10px", color: "var(--ink-dim)" }}>
+                    CATEGORÍA
+                  </p>
+                  <p style={{ color: "var(--ink)" }}>{game.category}</p>
                 </div>
               </div>
             </div>
 
-            {/* Play Button */}
-            <Link
-              href="/reproductor"
-              className="px-8 py-4 bg-yellow-400 text-black font-bold text-lg rounded-lg hover:bg-yellow-300 transition transform hover:scale-105 shadow-lg w-full text-center"
-            >
-              🎮 Jugar Ahora
+            <Link href="/reproductor" className="btn xl pulse" style={{ width: "100%", textAlign: "center" }}>
+              ▶ JUGAR AHORA
             </Link>
           </div>
         </div>
 
-        {/* Additional Info */}
-        <div className="bg-gray-800 rounded-lg p-6">
-          <h2 className="text-2xl font-bold text-yellow-400 mb-4">Cómo Jugar</h2>
-          <p className="text-gray-300 leading-relaxed">
-            Controla tu personaje, esquiva obstáculos y recolecta puntos. Usa el teclado
-            para moverte y disparar. Intenta alcanzar el máximo puntaje posible.
+        {/* How to Play */}
+        <div style={{ borderTop: "1px solid var(--line)", paddingTop: "32px" }}>
+          <h2 className="pixel" style={{ fontSize: "16px", color: "var(--cyan)", marginBottom: "12px" }}>
+            CÓMO JUGAR
+          </h2>
+          <p style={{ color: "var(--ink)", lineHeight: "1.6" }}>
+            Controla tu personaje, esquiva obstáculos y recolecta puntos. Usa el teclado para moverte y disparar. Intenta alcanzar el máximo puntaje posible.
           </p>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

@@ -1,43 +1,112 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export function Nav() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
+
+  const isActive = (href: string) => pathname === href;
+
   return (
-    <nav className="bg-gray-900 text-white py-4 px-6 shadow-lg">
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
-        {/* Logo / Brand */}
-        <Link href="/" className="text-2xl font-bold text-yellow-400 hover:text-yellow-300 transition">
-          🎮 Arcade Vault
+    <>
+      <nav className="av-nav">
+        <Link href="/" className="logo" onClick={() => setMobileOpen(false)}>
+          <div className="logo-mark"></div>
+          <div className="logo-text neon-cyan">
+            ARCADE <span className="neon-magenta">VAULT</span>
+          </div>
         </Link>
 
-        {/* Navigation Links */}
-        <ul className="flex gap-6 items-center">
-          <li>
-            <Link href="/" className="hover:text-yellow-400 transition">
-              Home
-            </Link>
-          </li>
-          <li>
-            <Link href="/sala" className="hover:text-yellow-400 transition">
-              Sala
-            </Link>
-          </li>
-          <li>
-            <Link href="/biblioteca" className="hover:text-yellow-400 transition">
-              Biblioteca
-            </Link>
-          </li>
-          <li>
-            <Link href="/salon" className="hover:text-yellow-400 transition">
-              Salón
-            </Link>
-          </li>
-          <li>
-            <Link href="/auth" className="hover:text-yellow-400 transition">
-              Login
-            </Link>
-          </li>
-        </ul>
-      </div>
-    </nav>
+        <div className="links">
+          <Link
+            href="/"
+            className={isActive("/") ? "active" : ""}
+            onClick={() => setMobileOpen(false)}
+          >
+            Inicio
+          </Link>
+          <Link
+            href="/sala"
+            className={isActive("/sala") ? "active" : ""}
+            onClick={() => setMobileOpen(false)}
+          >
+            Juegos
+          </Link>
+          <Link
+            href="/salon"
+            className={isActive("/salon") ? "active" : ""}
+            onClick={() => setMobileOpen(false)}
+          >
+            Salón de la Fama
+          </Link>
+        </div>
+
+        <div className="spacer"></div>
+
+        <div className="coin-counter">
+          <span className="coin"></span>
+          <span>CRÉDITOS · 03</span>
+        </div>
+
+        <Link href="/auth" className="btn auth-btn" onClick={() => setMobileOpen(false)}>
+          Iniciar Sesión
+        </Link>
+
+        <button
+          className="btn ghost hamburger"
+          onClick={() => setMobileOpen(!mobileOpen)}
+          aria-label="Menú"
+        >
+          ≡
+        </button>
+      </nav>
+
+      {/* Mobile Backdrop */}
+      <div
+        className={`av-mobile-backdrop${mobileOpen ? " open" : ""}`}
+        onClick={() => setMobileOpen(false)}
+      ></div>
+
+      {/* Mobile Panel */}
+      <aside className={`av-mobile-panel${mobileOpen ? " open" : ""}`}>
+        <div className="pixel neon-cyan" style={{ fontSize: 11, marginBottom: 16 }}>
+          MENÚ
+        </div>
+        <Link href="/" onClick={() => setMobileOpen(false)}>
+          Inicio
+        </Link>
+        <Link
+          href="/biblioteca"
+          className={isActive("/biblioteca") ? "active" : ""}
+          onClick={() => setMobileOpen(false)}
+        >
+          Biblioteca
+        </Link>
+        <Link
+          href="/salon"
+          className={isActive("/salon") ? "active" : ""}
+          onClick={() => setMobileOpen(false)}
+        >
+          Salón de la Fama
+        </Link>
+        <Link href="/auth" onClick={() => setMobileOpen(false)}>
+          Iniciar Sesión
+        </Link>
+        <div style={{ flex: 1 }}></div>
+        <div
+          className="pixel"
+          style={{
+            fontSize: 9,
+            color: "var(--ink-faint)",
+            letterSpacing: "0.16em",
+          }}
+        >
+          CRÉDITOS · 03
+        </div>
+      </aside>
+    </>
   );
 }

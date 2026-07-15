@@ -30,6 +30,8 @@ export default function RootLayout({
       className={`${pressStart2P.variable} ${jetbrainsMono.variable} h-full`}
     >
       <body className="min-h-full flex flex-col">
+        <div className="av-bg"></div>
+        <div className="av-noise"></div>
         <Nav />
         {children}
       </body>

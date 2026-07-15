@@ -1,6 +1,5 @@
 interface GameCoverProps {
   gameId: string;
-  gameName: string;
 }
 
 const coverMap: Record<string, string> = {
@@ -13,7 +12,7 @@ const coverMap: Record<string, string> = {
   "7": "cover-rana",      // Flappy Bird
 };
 
-export function GameCover({ gameId, gameName }: GameCoverProps) {
+export function GameCover({ gameId }: GameCoverProps) {
   const coverClass = coverMap[gameId] || "cover-bricks";
 
   return (
