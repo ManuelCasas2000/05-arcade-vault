@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { games } from "@/app/data";
 
 const ARCADE_GAMES = [
   "BLOQUE BUSTER",

@@ -1,4 +1,5 @@
 // ===== nav.jsx =====
+/* global React */
 const { useState } = React;
 
 function Nav({ route, navigate, user, onSignOut }) {

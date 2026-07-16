@@ -1,4 +1,5 @@
 // ===== salon.jsx =====
+/* global React, GAMES, seededScores */
 const { useState: useStateS, useMemo: useMemoS } = React;
 
 function HallOfFame({ user, navigate }) {

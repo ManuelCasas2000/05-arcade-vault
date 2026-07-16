@@ -1,4 +1,5 @@
 // ===== reproductor.jsx =====
+/* global React, GAMES */
 const { useState: useStateP, useEffect: useEffectP } = React;
 
 function GamePlayer({ id, user, navigate, onSaveScore }) {
@@ -75,7 +76,7 @@ function GamePlayer({ id, user, navigate, onSaveScore }) {
               <React.Fragment>
                 <div className="input-row">
                   <input value={name} onChange={(e) => setName(e.target.value.toUpperCase().slice(0, 10))} placeholder="TUS INICIALES" />
-                  <button className="btn yellow" onClick={() => { onSaveScore && onSaveScore({ game: game.id, score, name }); setSaved(true); }}>GUARDAR PUNTUACIÓN</button>
+                  <button className="btn yellow" onClick={() => { if (onSaveScore) onSaveScore({ game: game.id, score, name }); setSaved(true); }}>GUARDAR PUNTUACIÓN</button>
                 </div>
               </React.Fragment>
             ) : (

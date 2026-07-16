@@ -1,7 +1,8 @@
 // ===== about.jsx — About + Contact =====
+/* global React */
 const { useEffect: useEffectAb, useState: useStateAb } = React;
 
-function About({ navigate }) {
+function About() {
   useEffectAb(() => {
     const els = document.querySelectorAll(".reveal");
     const io = new IntersectionObserver((entries) => {

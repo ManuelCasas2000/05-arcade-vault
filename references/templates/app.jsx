@@ -1,4 +1,5 @@
 // ===== app.jsx =====
+/* global React, ReactDOM, Nav, Library, GameDetail, GamePlayer, Auth, HallOfFame */
 const { useState: useStateApp, useEffect: useEffectApp } = React;
 
 function App() {
@@ -6,11 +7,11 @@ function App() {
     try {
       const h = location.hash.replace(/^#/, "");
       if (h) return JSON.parse(decodeURIComponent(h));
-    } catch (e) {}
+    } catch {}
     return { name: "biblioteca" };
   });
   const [user, setUser] = useStateApp(() => {
-    try { return JSON.parse(localStorage.getItem("av_user") || "null"); } catch (e) { return null; }
+    try { return JSON.parse(localStorage.getItem("av_user") || "null"); } catch { return null; }
   });
 
   useEffectApp(() => {
@@ -26,7 +27,7 @@ function App() {
       const all = JSON.parse(localStorage.getItem("av_scores") || "[]");
       all.push({ ...entry, at: Date.now() });
       localStorage.setItem("av_scores", JSON.stringify(all));
-    } catch (e) {}
+    } catch {}
   };
 
   let screen = null;
