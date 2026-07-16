@@ -42,6 +42,13 @@ export function Nav() {
           >
             Salón de la Fama
           </Link>
+          <Link
+            href="/about"
+            className={isActive("/about") ? "active" : ""}
+            onClick={() => setMobileOpen(false)}
+          >
+            Acerca de
+          </Link>
         </div>
 
         <div className="spacer"></div>
@@ -91,6 +98,13 @@ export function Nav() {
           onClick={() => setMobileOpen(false)}
         >
           Salón de la Fama
+        </Link>
+        <Link
+          href="/about"
+          className={isActive("/about") ? "active" : ""}
+          onClick={() => setMobileOpen(false)}
+        >
+          Acerca de
         </Link>
         <Link href="/auth" onClick={() => setMobileOpen(false)}>
           Iniciar Sesión

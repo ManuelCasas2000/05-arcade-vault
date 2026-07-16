@@ -37,7 +37,9 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # env files (can opt-in for committing if needed)
+# Ignoramos el .env y submos a control de versiones el .env.template para que los desarrolladores puedan crear su propio .env a partir de este
 .env*
+!.env.template
 
 # vercel
 .vercel

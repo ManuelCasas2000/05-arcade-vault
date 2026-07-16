@@ -1,6 +1,6 @@
-const { chromium } = require('playwright');
-const fs = require('fs');
-const path = require('path');
+import { chromium } from 'playwright';
+import fs from 'fs';
+import path from 'path';
 
 (async () => {
   const browser = await chromium.launch();
@@ -13,15 +13,19 @@ const path = require('path');
 
   try {
     await page.goto('http://localhost:3000/sala', { waitUntil: 'networkidle' });
-    await page.waitForTimeout(1500);
+    await page.waitForTimeout(1000);
 
-    // Take screenshot without scrolling - show everything in viewport
+    // Scroll to show chips area (they're at y: 647.5)
+    await page.evaluate(() => window.scrollTo(0, 600));
+    await page.waitForTimeout(500);
+
+    // Take screenshot showing chips
     await page.screenshot({
-      path: path.join(screenshotDir, '08-full-viewport.png'),
+      path: path.join(screenshotDir, '07-chips-visible.png'),
       fullPage: false
     });
 
-    console.log('✓ Full viewport screenshot saved to 08-full-viewport.png');
+    console.log('✓ Screenshot showing chips area saved');
     await browser.close();
   } catch (err) {
     console.error('Error:', err);
