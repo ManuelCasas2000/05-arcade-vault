@@ -1,6 +1,6 @@
 # SPEC 04 — Instalación de Dependencias de Supabase
 
-> **Status:** Approved
+> **Status:** Implementado
 > **Depends on:** Ninguno
 > **Date:** 2026-07-21
 > **Objective:** Instalar las dependencias `@supabase/supabase-js` y `@supabase/ssr` en el proyecto, documentar las variables de entorno `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, y crear el cliente browser de Supabase, como paso previo a la integración completa de Supabase.
@@ -51,15 +51,15 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
 
 ## Acceptance criteria
 
-- [ ] `package.json` incluye `@supabase/supabase-js` y `@supabase/ssr` en `dependencies`.
-- [ ] `npm install` corre sin errores.
-- [ ] `.env.template` documenta `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` con comentarios explicativos, sin valores reales.
-- [ ] `.env.local` contiene los valores reales de ambas variables y sigue ignorado por git (no aparece en `git status`).
-- [ ] `lib/supabase/client.ts` existe y exporta una función `createClient()` que usa `createBrowserClient` de `@supabase/ssr`.
-- [ ] `lib/supabase/client.ts` compila sin errores de tipo.
-- [ ] El cliente creado no se importa ni se usa en ninguna página o componente todavía.
-- [ ] `npm run lint` pasa sin errores.
-- [ ] `npm run build` pasa sin errores.
+- [x] `package.json` incluye `@supabase/supabase-js` y `@supabase/ssr` en `dependencies`.
+- [x] `npm install` corre sin errores.
+- [x] `.env.template` documenta `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` con comentarios explicativos, sin valores reales.
+- [x] `.env.local` contiene los valores reales de ambas variables y sigue ignorado por git (no aparece en `git status`).
+- [x] `lib/supabase/client.ts` existe y exporta una función `createClient()` que usa `createBrowserClient` de `@supabase/ssr`.
+- [x] `lib/supabase/client.ts` compila sin errores de tipo.
+- [x] El cliente creado no se importa ni se usa en ninguna página o componente todavía.
+- [x] `npm run lint` pasa sin errores.
+- [x] `npm run build` pasa sin errores.
 
 ## Decisions
 
